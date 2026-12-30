@@ -15,8 +15,12 @@ class HoleController {
   }
 
   public function update(Request $request, int $id) {
+    $validated = Request::validate([
+        'score' => 'required|integer|min|0|max:7'
+    ]);
+    
     $hole = Hole::find($id);
-    $hole->score = $score;
+    $hole->score = $validated["score"];
     $hole->save();
   }
 
