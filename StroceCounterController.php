@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Hole;
 use Illuminate\Http\Request;
 
-class HoleController {
+class StroceCounterController {
   public function index() {
     return Hole::all();
   }
